@@ -1,0 +1,25 @@
+{
+  "name": "nodejs-complete-guide",
+  "version": "1.0.0",
+  "description": "Complete Node.js Guide",
+  "homepage": "https://github.com/nagarajum1992/nodejs-practice#readme",
+  "bugs": {
+    "url": "https://github.com/nagarajum1992/nodejs-practice/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nagarajum1992/nodejs-practice.git"
+  },
+  "license": "ISC",
+  "author": "Nagaraju Mandadapu",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon app.js",
+    "start-server": "node app.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
