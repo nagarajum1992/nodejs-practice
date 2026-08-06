@@ -1,16 +1,8 @@
-let mysql;
+const Sequelize = require('sequelize');
 
-try {
-  mysql = require("mysql2");
-} catch (error) {
-  mysql = require("mysql");
-}
-
-const pool = mysql.createPool({
-  host: "localhost",
-  user: "root",
-  database: "node_complete_guide",
-  password: "1234567890",
+const sequelize = new Sequelize('node-complete', 'root', 'nodecomplete', {
+  dialect: 'mysql',
+  host: 'localhost'
 });
 
-module.exports = typeof pool.promise === "function" ? pool.promise() : pool;
+module.exports = sequelize;
