@@ -2,9 +2,9 @@ const path = require("path");
 
 const express = require("express");
 const bodyParser = require("body-parser");
+const mongoose = require("mongoose");
 
 const errorController = require("./controllers/error");
-const mongoConnect = require("./util/database").mongoConnect;
 const User = require("./models/user");
 
 const app = express();
@@ -19,9 +19,9 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use((req, res, next) => {
-  User.findById("6a7c8dd98dc70fa91636639f")
+  User.findById("6a7e125319b9394e9965f9f4")
     .then((user) => {
-      req.user = new User(user.name, user.email, user.cart, user._id);
+      req.user = user;
       next();
     })
     .catch((err) => console.log(err));
@@ -32,6 +32,21 @@ app.use(shopRoutes);
 
 app.use(errorController.get404);
 
-mongoConnect(() => {
-  app.listen(3001);
-});
+mongoose
+  .connect(
+    "mongodb+srv://NagarajuM:1234567890@cluster0.fze2zqp.mongodb.net/shop?appName=Cluster0",
+  )
+  .then(() => {
+    User.findOne().then((user) => {
+      if (!user) {
+        const user = new User({
+          name: "NagarajuM",
+          email: "nagarajum@test.com",
+          cart: { items: [] },
+        });
+        user.save();
+      }
+    });
+    app.listen(3001);
+  })
+  .catch((err) => console.log(err));
